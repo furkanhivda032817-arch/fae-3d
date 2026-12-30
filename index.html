@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FAE 3D — Prototype</title>
+<style>
+:root{--bg:#0b0e12;--panel:#141a21;--panel2:#1b232d;--line:#293442;--muted:#9aa7b5;--orange:#ff762e;--white:#f4f7fa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 75% -10%,#26313d 0,transparent 36%),var(--bg);color:var(--white);font:15px/1.5 Inter,system-ui,Arial}
+button,input{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 15px;background:var(--orange);color:#17110d;font-weight:750}
+button.secondary{background:#26313d;color:var(--white);border:1px solid var(--line)}button:disabled{opacity:.45;cursor:not-allowed}
+header{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,56px);position:sticky;top:0;background:#0b0e12ed;backdrop-filter:blur(14px);z-index:5}
+.brand{font-size:22px;font-weight:900;letter-spacing:1.5px}.brand span{color:var(--orange)}.tag{color:var(--muted);font-size:12px;letter-spacing:2px}
+.shell{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 72px)}aside{padding:25px 16px;border-right:1px solid var(--line)}nav{display:grid;gap:8px}nav button{background:transparent;color:#b6c1cc;text-align:left;font-weight:600;border:1px solid transparent}nav button.active,nav button:hover{background:#202a35;color:white;border-color:#334150}main{padding:clamp(18px,3vw,40px);max-width:1500px;width:100%;margin:auto}
+h1{font-size:clamp(27px,4vw,42px);line-height:1.1;margin:0 0 10px}h2{font-size:20px;margin:0 0 15px}.muted{color:var(--muted)}.accent{color:var(--orange)}
+.hero{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:26px}.hero p{margin:0;color:var(--muted)}.pill{font-size:11px;padding:5px 9px;border-radius:99px;border:1px solid #3a4856;color:#c5d0da}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.card{background:linear-gradient(145deg,#18212a,#11171e);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}.span8{grid-column:span 8}.span4{grid-column:span 4}.span6{grid-column:span 6}.span12{grid-column:span 12}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#0e141a;border:1px solid var(--line);padding:14px;border-radius:13px}.stat b{font-size:22px;display:block}.stat small{color:var(--muted)}
+.viewer{height:330px;background:radial-gradient(circle,#273442,#0b1016 68%);border:1px dashed #435263;border-radius:14px;position:relative;overflow:hidden}.viewer canvas{width:100%;height:100%;display:block}.empty{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#a9b5c1;pointer-events:none}.empty strong{font-size:18px;color:#fff}.uploadrow{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.filelabel{display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:#17110d;padding:11px 15px;border-radius:12px;font-weight:800;cursor:pointer}.filelabel input{display:none}
+.list{display:grid;gap:10px}.item{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#10171e;border:1px solid var(--line);padding:12px;border-radius:12px}.item strong{display:block}.item small{color:var(--muted)}.dot{width:9px;height:9px;border-radius:50%;background:#647384;display:inline-block;margin-right:7px}.dot.green{background:#4bd28a}.dot.orange{background:var(--orange)}
+.page{display:none}.page.active{display:block}.notice{border-left:3px solid var(--orange);padding:10px 13px;background:#211a16;border-radius:0 10px 10px 0;color:#d9c5b8;font-size:13px;margin-top:14px}
+input[type=text],input[type=number]{width:100%;padding:11px 12px;background:#0d1319;border:1px solid var(--line);border-radius:10px;color:white;outline:none}label.field{display:grid;gap:6px;color:#bac5cf;font-size:13px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+footer{color:#73808c;font-size:12px;padding:25px 0 5px}
+@media(max-width:800px){.shell{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);padding:8px 12px;overflow:auto}nav{display:flex;min-width:max-content}nav button{font-size:13px;padding:9px 11px}main{padding:20px 14px}.span8,.span4,.span6{grid-column:span 12}.hero{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:1fr 1fr}.viewer{height:280px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">FAE <span>3D</span></div><div class="tag">YOUR 3D WORLD. ONE APP.</div></div><span class="pill">PROTOTİP • v0.1</span></header>
+<div class="shell">
+<aside><nav>
+<button class="active" data-page="home">⌂　Ana Sayfa</button>
+<button data-page="models">◇　STL Modeller</button>
+<button data-page="printers">▣　Yazıcılarım</button>
+<button data-page="store">▤　Mağaza</button>
+<button data-page="profile">◉　Profilim</button>
+</nav></aside>
+<main>
+<section id="home" class="page active">
+<div class="hero"><div><h1>3D dünyana <span class="accent">hoş geldin.</span></h1><p>Modellerini keşfet, yazıcını takip et, üretimini yönet.</p></div><span class="pill">FAE 3D WORKSPACE</span></div>
+<div class="grid">
+<div class="card span8"><h2>Çalışma alanın</h2><div class="stats"><div class="stat"><b id="modelCount">0</b><small>Yüklenen model</small></div><div class="stat"><b>0</b><small>Bağlı yazıcı</small></div><div class="stat"><b>—</b><small>Aktif baskı</small></div></div><div class="notice">Bu ilk prototipte STL dosyalarını cihazından açıp 3D olarak inceleyebilirsin. Yazıcı bağlantısı ve mağaza altyapısı sonraki geliştirme aşamasıdır.</div></div>
+<div class="card span4"><h2>Hızlı işlemler</h2><div class="list"><button onclick="showPage('models')">＋ STL dosyası aç</button><button class="secondary" onclick="showPage('printers')">Yazıcı ekle</button><button class="secondary" onclick="showPage('store')">Modelleri keşfet</button></div></div>
+<div class="card span12"><h2>Son açılan model</h2><div id="recentModel" class="muted">Henüz model açılmadı. STL Modeller bölümünden dosya seçebilirsin.</div></div>
+</div></section>
+<section id="models" class="page">
+<div class="hero"><div><h1>STL <span class="accent">Model Merkezi</span></h1><p>Dosyanı yükle, döndür, yakınlaştır ve incele.</p></div><span class="pill">3D VIEWER</span></div>
+<div class="card"><div class="uploadrow"><label class="filelabel">↑ STL dosyası seç<input id="stlFile" type="file" accept=".stl,model/stl"></label><button class="secondary" id="resetView">Görünümü sıfırla</button></div><div class="viewer" id="viewer"><div class="empty" id="empty"><strong>3D modelin burada görünecek</strong><span>Bir .STL dosyası seçerek başla</span></div></div><div class="uploadrow"><span class="pill" id="fileName">Dosya seçilmedi</span><span class="pill" id="fileSize">—</span></div><p class="muted">İpucu: Modeli fareyle/touch ile döndür, tekerlek veya sıkıştırma hareketiyle yakınlaştır.</p></div>
+<div class="notice">Gizlilik: Seçtiğin STL dosyası bu prototipte sunucuya yüklenmez; tarayıcı içinde açılır.</div>
+</section>
+<section id="printers" class="page">
+<div class="hero"><div><h1>Yazıcı <span class="accent">Kontrol Merkezi</span></h1><p>Uyumlu yazıcılarını tek ekrandan yönetme alanı.</p></div><span class="pill">DEVICE HUB</span></div>
+<div class="grid"><div class="card span6"><h2>Yazıcı ekle</h2><div class="formgrid"><label class="field">Marka<select id="brandSelect"><option>Bambu Lab</option><option>Creality</option><option>Prusa</option><option>Anycubic</option><option>Klipper / Moonraker</option><option>OctoPrint uyumlu</option><option>Diğer</option></select></label><label class="field">Yazıcı modeli<input id="printerModel" type="text" placeholder="Örn. A1 / P1S / X1C"></label></div><div style="margin-top:12px"><button id="addPrinter">＋ Listeye ekle</button></div></div><div class="card span6"><h2>Bağlantı durumu</h2><div class="list"><div class="item"><span><i class="dot orange"></i>Canlı bağlantı</span><strong>Henüz yok</strong></div><div class="item"><span><i class="dot"></i>Kamera akışı</span><strong>Hazır değil</strong></div><div class="item"><span><i class="dot"></i>Baskı kontrolü</span><strong>Hazır değil</strong></div></div></div><div class="card span12"><h2>Yazıcılarım</h2><div class="list" id="printerList"><div class="muted">Henüz yazıcı eklenmedi.</div></div><div class="notice">Yazıcıyı listeye eklemek gerçek bağlantı kurmaz. Gerçek bağlantı için marka/model bazında güvenli API, yerel ağ erişimi ve kimlik doğrulama entegrasyonu geliştirilecektir.</div></div></div>
+</section>
+<section id="store" class="page">
+<div class="hero"><div><h1>FAE 3D <span class="accent">Mağaza</span></h1><p>3D tasarımların buluşma noktası.</p></div><span class="pill">MARKETPLACE</span></div>
+<div class="grid"><div class="card span4"><h2>Figürler</h2><p class="muted">Koleksiyon, karakter ve masaüstü modelleri.</p><span class="pill">Yakında</span></div><div class="card span4"><h2>Dekorasyon</h2><p class="muted">Ev, ofis ve yaşam alanları için tasarımlar.</p><span class="pill">Yakında</span></div><div class="card span4"><h2>Fonksiyonel ürünler</h2><p class="muted">Organizer, aparat ve günlük kullanım ürünleri.</p><span class="pill">Yakında</span></div><div class="card span12"><h2>Üretici ol</h2><p class="muted">İlerleyen sürümde tasarımcı profili açıp STL dosyalarını ücretsiz veya ücretli paylaşabileceksin.</p></div></div>
+</section>
+<section id="profile" class="page">
+<div class="hero"><div><h1>Hesabım</h1><p>FAE 3D kullanıcı alanı.</p></div></div>
+<div class="card"><h2>Profil bilgileri</h2><div class="formgrid"><label class="field">Görünen ad<input type="text" value="FAE 3D Kullanıcısı"></label><label class="field">E-posta<input type="text" placeholder="E-posta adresin"></label></div><div class="notice">Bu prototipte üyelik, şifre ve bulut senkronizasyonu henüz etkin değil.</div></div>
+</section>
+<footer>FAE 3D Prototype v0.1 · Bu çalışma ilk arayüz ve STL görüntüleme denemesidir; üretim sürümü değildir.</footer>
+</main></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import { STLLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/STLLoader.js';
+import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+const pages=[...document.querySelectorAll('.page')], nav=[...document.querySelectorAll('nav button')];
+window.showPage=(id)=>{pages.forEach(p=>p.classList.toggle('active',p.id===id));nav.forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='models')resize()};
+nav.forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+const host=document.getElementById('viewer');
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x111923);
+const camera=new THREE.PerspectiveCamera(45,1,.1,10000);camera.position.set(0,0,120);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));host.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xffffff,0x34404d,2));
+const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(5,8,10);scene.add(key);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;
+let current=null;
+function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+window.addEventListener('resize',resize);resize();
+function frame(){requestAnimationFrame(frame);controls.update();renderer.render(scene,camera)}frame();
+function reset(){if(current){current.rotation.set(0,0,0);const box=new THREE.Box3().setFromObject(current),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());current.position.sub(center);const max=Math.max(size.x,size.y,size.z);camera.position.set(0,0,max*2.2);camera.near=Math.max(max/1000,.01);camera.far=max*100;camera.updateProjectionMatrix();controls.target.set(0,0,0);controls.update()}}
+document.getElementById('resetView').onclick=reset;
+document.getElementById('stlFile').addEventListener('change',e=>{
+ const file=e.target.files[0];if(!file)return;
+ if(current){scene.remove(current);current.geometry.dispose();current.material.dispose();current=null}
+ const reader=new FileReader();reader.onload=()=>{
+  try{const geometry=new STLLoader().parse(reader.result);geometry.computeVertexNormals();
+  const material=new THREE.MeshStandardMaterial({color:0xff762e,metalness:.22,roughness:.48});
+  current=new THREE.Mesh(geometry,material);scene.add(current);reset();
+  document.getElementById('empty').style.display='none';
+  document.getElementById('fileName').textContent=file.name;
+  document.getElementById('fileSize').textContent=(file.size/1024/1024).toFixed(2)+' MB';
+  document.getElementById('modelCount').textContent='1';
+  document.getElementById('recentModel').textContent=file.name+' · '+(file.size/1024/1024).toFixed(2)+' MB';
+ }catch(err){alert('STL dosyası okunamadı. Dosyanın geçerli bir STL olduğundan emin ol.');console.error(err)}};
+ reader.readAsArrayBuffer(file);
+});
+document.getElementById('addPrinter').onclick=()=>{
+ const brand=document.getElementById('brandSelect').value,model=document.getElementById('printerModel').value.trim();
+ if(!model){alert('Lütfen yazıcı modelini yaz.');return}
+ const row=document.createElement('div');row.className='item';
+ const left=document.createElement('span');left.innerHTML='<i class="dot orange"></i>';
+ const strong=document.createElement('strong');strong.textContent=brand+' · '+model;left.appendChild(strong);
+ const status=document.createElement('small');status.textContent='Kayıtlı · Bağlı değil';
+ row.append(left,status);document.getElementById('printerList').appendChild(row);document.getElementById('printerModel').value='';
+};
+</script>
+</body></html>
