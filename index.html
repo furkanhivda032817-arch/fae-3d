@@ -58,8 +58,29 @@ footer{color:#73808c;font-size:12px;padding:25px 0 5px}
 </div></section>
 <section id="models" class="page">
 <div class="hero"><div><h1>STL <span class="accent">Model Merkezi</span></h1><p>Dosyanı yükle, döndür, yakınlaştır ve incele.</p></div><span class="pill">3D VIEWER</span></div>
-<label class="filelabel" for="stlFile">
+<label class="filelabel" for="<div class="card">
 
+  <div class="uploadrow">
+
+    <button type="button" class="filelabel" id="chooseStl">
+
+      ↑ STL DOSYASI SEÇ
+
+    </button>
+
+    <input
+
+      id="stlFile"
+
+      type="file"
+
+      accept=".stl,model/stl,application/sla"
+
+      style="display:none"
+
+    >
+
+  </div>
   ↑ STL dosyası seç
 
 </label>
