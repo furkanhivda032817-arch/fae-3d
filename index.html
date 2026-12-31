@@ -58,7 +58,23 @@ footer{color:#73808c;font-size:12px;padding:25px 0 5px}
 </div></section>
 <section id="models" class="page">
 <div class="hero"><div><h1>STL <span class="accent">Model Merkezi</span></h1><p>Dosyanı yükle, döndür, yakınlaştır ve incele.</p></div><span class="pill">3D VIEWER</span></div>
-<div class="card"><div class="uploadrow"><label class="filelabel">↑ STL dosyası seç<input id="stlFile" type="file" accept=".stl,model/stl"></label><button class="secondary" id="resetView">Görünümü sıfırla</button></div><div class="viewer" id="viewer"><div class="empty" id="empty"><strong>3D modelin burada görünecek</strong><span>Bir .STL dosyası seçerek başla</span></div></div><div class="uploadrow"><span class="pill" id="fileName">Dosya seçilmedi</span><span class="pill" id="fileSize">—</span></div><p class="muted">İpucu: Modeli fareyle/touch ile döndür, tekerlek veya sıkıştırma hareketiyle yakınlaştır.</p></div>
+<label class="filelabel" for="stlFile">
+
+  ↑ STL dosyası seç
+
+</label>
+
+<input
+
+  id="stlFile"
+
+  type="file"
+
+  accept=".stl,application/sla,model/stl"
+
+  style="position:absolute;width:1px;height:1px;opacity:0.01;"
+
+>
 <div class="notice">Gizlilik: Seçtiğin STL dosyası bu prototipte sunucuya yüklenmez; tarayıcı içinde açılır.</div>
 </section>
 <section id="printers" class="page">
