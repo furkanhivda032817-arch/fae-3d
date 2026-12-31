@@ -95,21 +95,52 @@ window.addEventListener('resize',resize);resize();
 function frame(){requestAnimationFrame(frame);controls.update();renderer.render(scene,camera)}frame();
 function reset(){if(current){current.rotation.set(0,0,0);const box=new THREE.Box3().setFromObject(current),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());current.position.sub(center);const max=Math.max(size.x,size.y,size.z);camera.position.set(0,0,max*2.2);camera.near=Math.max(max/1000,.01);camera.far=max*100;camera.updateProjectionMatrix();controls.target.set(0,0,0);controls.update()}}
 document.getElementById('resetView').onclick=reset;
-document.getElementById('stlFile').addEventListener('change',e=>{
- const file=e.target.files[0];if(!file)return;
- if(current){scene.remove(current);current.geometry.dispose();current.material.dispose();current=null}
- const reader=new FileReader();reader.onload=()=>{
-  try{const geometry=new STLLoader().parse(reader.result);geometry.computeVertexNormals();
-  const material=new THREE.MeshStandardMaterial({color:0xff762e,metalness:.22,roughness:.48});
-  current=new THREE.Mesh(geometry,material);scene.add(current);reset();
-  document.getElementById('empty').style.display='none';
-  document.getElementById('fileName').textContent=file.name;
-  document.getElementById('fileSize').textContent=(file.size/1024/1024).toFixed(2)+' MB';
-  document.getElementById('modelCount').textContent='1';
-  document.getElementById('recentModel').textContent=file.name+' · '+(file.size/1024/1024).toFixed(2)+' MB';
- }catch(err){alert('STL dosyası okunamadı. Dosyanın geçerli bir STL olduğundan emin ol.');console.error(err)}};
- reader.readAsArrayBuffer(file);
+
+const stlInput = document.getElementById('stlFile');
+
+stlInput.addEventListener('change', async (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+
+  try {
+    if (current) {
+      scene.remove(current);
+      current.geometry.dispose();
+      current.material.dispose();
+      current = null;
+    }
+
+    const buffer = await file.arrayBuffer();
+    const geometry = new STLLoader().parse(buffer);
+
+    geometry.computeVertexNormals();
+
+    const material = new THREE.MeshStandardMaterial({
+      color: 0xff762e,
+      metalness: 0.22,
+      roughness: 0.48
+    });
+
+    current = new THREE.Mesh(geometry, material);
+    scene.add(current);
+
+    reset();
+
+    document.getElementById('empty').style.display = 'none';
+    document.getElementById('fileName').textContent = file.name;
+    document.getElementById('fileSize').textContent =
+      (file.size / 1024 / 1024).toFixed(2) + ' MB';
+    document.getElementById('modelCount').textContent = '1';
+    document.getElementById('recentModel').textContent = file.name;
+
+  } catch (err) {
+    alert('STL yüklenemedi: ' + err.message);
+    console.error(err);
+  }
+
+  e.target.value = '';
 });
+
 document.getElementById('addPrinter').onclick=()=>{
  const brand=document.getElementById('brandSelect').value,model=document.getElementById('printerModel').value.trim();
  if(!model){alert('Lütfen yazıcı modelini yaz.');return}
